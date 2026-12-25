@@ -6,6 +6,7 @@ Production Ready Version
 import os
 from pathlib import Path
 import dj_database_url
+import secrets
 from dotenv import load_dotenv
 from datetime import timedelta
 
@@ -17,7 +18,7 @@ load_dotenv()
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-fallback-dev-key')
+SECRET_KEY = os.environ.get('SECRET_KEY') or secrets.token_urlsafe(50)
 
 # SECURITY WARNING: don't run with debug turned on in production!
 # Checks if DEBUG is explicitly set to 'True' in .env, otherwise defaults to False
